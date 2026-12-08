@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" style="--hero:#22344d;--accent:#59449a">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An experimental analysis of photonic polarization, from detector coincidences to a reconstructed Bell-state density matrix.">
+  <title>A photonic Bell test and two-qubit tomography</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="course">
+        <span>Quantum Information and Computing</span>
+        <nav aria-label="Page sections"><a href="#results">Results</a><a href="#method">Method</a><a href="#run">Reproduce</a></nav>
+      </div>
+      <h1>A photonic Bell test and two-qubit tomography</h1>
+      <p>An experimental analysis of photonic polarization, from detector coincidences to a reconstructed Bell-state density matrix.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <dl class="metrics">
+<div class="metric"><dt>detector events in the original analysis</dt><dd>6.14M</dd></div>
+<div class="metric"><dt>measured CHSH statistic</dt><dd>2.545 ± 0.019</dd></div>
+<div class="metric"><dt>reconstructed Φ⁺ state fidelity</dt><dd>88.7%</dd></div>
+    </dl>
+    <section id="results" class="result" aria-labelledby="results-title">
+      <figure>
+        <img src="assets/density-matrix.png" width="1200" height="600" alt="The reconstructed matrix has large real diagonal entries for HH and VV and a real coherence of approximately 0.40 between them.">
+        <figcaption>Real and imaginary parts of the reconstructed physical density matrix in the H/V basis.</figcaption>
+      </figure>
+      <div><h2 id="results-title">Results</h2><p>The CHSH statistic exceeded the local bound of 2 for the lab data. The linear inversion yielded a negative eigenvalue. Fitting a positive semidefinite density matrix gave a fidelity of 88.7% relative to the ideal Φ⁺ state.</p></div>
+    </section>
+    <section id="method" aria-labelledby="method-title">
+      <h2 id="method-title">Method</h2><p>Calibrate the waveplate with a Malus-law fit. Pair detector events in a fixed coincidence window, compute the four correlations, and propagate Poisson count uncertainty. Reconstruct the two-qubit state from 16 polarization projections.</p>
+    </section>
+    <section id="run" aria-labelledby="run-title">
+      <h2 id="run-title">Reproduce the analysis</h2><p>The bundled coincidence and projection counts reproduce both results. A reader with the original logs can also supply <code>--timestamps</code> to rerun coincidence extraction. CHSH error bars capture counting uncertainty for the chosen window.</p>
+      <pre><code>python -m pip install -r requirements.txt
+python analyze.py --bootstrap 100</code></pre>
+    </section>
+  </main>
+  <footer class="wrap">Mattia Calzavara · Methods: <a href="https://doi.org/10.1103/PhysRevLett.23.880">CHSH</a> and <a href="https://doi.org/10.1103/PhysRevA.64.052312">two-qubit tomography</a>.</footer>
+</body>
+</html>

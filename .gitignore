@@ -1,0 +1,16 @@
+.DS_Store
+.idea/
+.vscode/
+.venv/
+__pycache__/
+*.pyc
+.RData
+.Rhistory
+build/
+build-*/
+results/
+local-data/
+.env
+.env.*
+x?a?y?b?.txt
+*.xlsx
